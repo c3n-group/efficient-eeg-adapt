@@ -1,0 +1,11 @@
+name: "tuab"
+datasets_dir: "$WORK/datasets/TUAB/v3.0.1/edf/process_refine"
+pretrain_datasets_dir: "$WORK/datasets/TUAB/tuab_pretraining_30S.lmdb"
+num_classes: 2
+module_name: "datasets.tuab"
+
+method:
+  spt_epochs: 3
+
+training:
+  epochs: 10

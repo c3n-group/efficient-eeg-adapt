@@ -1,0 +1,12 @@
+name: "chbmit"
+datasets_dir: "$WORK/datasets/physionet.org/files/chbmit/processed_seg"
+pretrain_datasets_dir: "$WORK/datasets/physionet.org/files/chbmit/chbmit_preprocessed_30S.lmdb"
+num_classes: 2
+module_name: "datasets.chbmit"  # Used to dynamically import dataset class
+
+method:
+  spt_epochs: 3
+
+training:
+  epochs: 10
+

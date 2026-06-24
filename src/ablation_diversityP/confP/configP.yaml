@@ -1,0 +1,44 @@
+defaults:
+  - method: fm_freeze
+  - model: cbramod
+  - dataset: chbmit
+  - launchers: slurm
+  - _self_
+
+data_seed: 1
+seed: 42
+output_dir: <set your output directory here>
+model_dir_base: <path where model checkpoints are stored>
+weights_dir_base: <path where foundation model pretrained weights are stored>
+
+training:
+  epochs: 1
+  batch_size: 128 #256
+  auto_scale_batch_size: False
+  num_workers: 0 #8
+  label_smoothing: 0.1
+  cuda: 0
+  parallel: True
+  wandb: True
+  test_interval: 5
+  finetune_lr: 4e-4
+  finetune_weight_decay: 5e-2
+  finetune_beta1: 0.9
+  finetune_beta2: 0.999
+  optimizer: "AdamW"
+  clip_value: 1.0
+  full_ft : True
+
+full_finetuning:
+  dropout: 0.1
+
+job_name: "${model.name}_${dataset.name}_data_seed${data_seed}_seed${seed}_P${dataset.compute_P}"
+save_csv: true
+plot_csv: true
+
+hydra:
+  run:
+    dir: ${output_dir}/${job_name}
+  sweep:
+    dir: ${output_dir}/multirun/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    subdir: ${job_name}

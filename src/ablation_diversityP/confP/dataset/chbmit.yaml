@@ -1,0 +1,16 @@
+name: "chbmit"
+datasets_dir: "$WORK/datasets/physionet.org/files/chbmit/processed_seg"
+pretrain_datasets_dir: "$WORK/datasets/physionet.org/files/chbmit/chbmit_preprocessed_30S.lmdb"
+num_classes: 2
+module_name: "datasets.chb_mit"  
+
+method:
+  spt_epochs: 4
+
+training:
+  epochs: 10
+
+compute_steps: 2706 #S=N*E/Bs
+compute_N: <use N from paper>
+compute_P: <use P from paper>
+

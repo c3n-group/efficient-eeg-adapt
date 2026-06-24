@@ -1,0 +1,9 @@
+name: "biot"
+# Params inferred from usage
+emb_size: 256
+heads: 8
+depth: 4
+n_channels: 18
+use_pretrained_weights: true
+weights_path: "EEG-SHHS+PREST-18-channels.ckpt"
+checkpoint_dir_suffix: "biot"

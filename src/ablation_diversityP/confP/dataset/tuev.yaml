@@ -1,0 +1,19 @@
+name: "tuev"
+datasets_dir: "$WORK/datasets/TUEV/v2.0.1/edf/processed"
+pretrain_datasets_dir: "$WORK/datasets/TUEV/tuev_pretraining_30S.lmdb"
+num_classes: 6
+module_name: "datasets.tuev"
+
+method:
+  spt_epochs: 4
+
+training:
+  epochs: 10
+
+# For diversity P ablation
+compute_steps: 68 #S=N*E/B 
+compute_N: <use N from paper>
+compute_P: <use P from paper>
+
+# P values for sweep:
+# 233,160,80,40,20,10,5 to correspond to approx W= 5,8,16,32,64,128,256

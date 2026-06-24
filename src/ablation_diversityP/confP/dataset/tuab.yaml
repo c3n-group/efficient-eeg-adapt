@@ -1,0 +1,22 @@
+name: "tuab"
+datasets_dir: "$WORK/datasets/TUAB/v3.0.1/edf/process_refine"
+pretrain_datasets_dir: "$WORK/datasets/TUAB/tuab_pretraining_30S.lmdb"
+num_classes: 2
+module_name: "datasets.tuab"
+
+method:
+  spt_epochs: 4
+
+training:
+  epochs: 10
+
+# For diversity N ablation
+compute_steps: 1804 #S=N*E/B 
+compute_N: <use N from paper>
+compute_P: <use P from paper>
+
+# N values for sweep:
+# 11520,14464,17280,23040,28800,43264,57600,57614
+
+# P values for sweep:
+# 1800, 1500, 900, 450, 225 to correspond to approx W= 16,19,32,64,128

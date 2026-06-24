@@ -1,0 +1,15 @@
+name: "tuev"
+datasets_dir: "$WORK/datasets/TUEV/v2.0.1/edf/processed"
+pretrain_datasets_dir: "$WORK/datasets/TUEV/tuev_pretraining_30S.lmdb"
+num_classes: 6
+module_name: "datasets.tuev"
+
+method:
+  spt_epochs: 4
+
+training:
+  epochs: 1
+
+# For diversity N ablation
+compute_steps: 68 #S=N*E/B - N=4174, E=4, B=256 - we get 68 steps
+compute_N: <use N from paper>

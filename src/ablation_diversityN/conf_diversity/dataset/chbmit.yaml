@@ -1,0 +1,18 @@
+name: "chbmit"
+datasets_dir: "$WORK/datasets/physionet.org/files/chbmit/processed_seg"
+pretrain_datasets_dir: "$WORK/datasets/physionet.org/files/chbmit/chbmit_preprocessed_30S.lmdb"
+num_classes: 2
+module_name: "datasets.chbmit"
+
+method:
+  spt_epochs: 4
+
+training:
+  epochs: 10
+
+# For diversity N ablation
+compute_steps: 2706 #S=N*E/B - N=4174, E=4, B=256 - we get 68 steps
+compute_N: <use N from paper>
+
+
+

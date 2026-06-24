@@ -1,0 +1,44 @@
+defaults:
+  - method: step_up
+  - model: cbramod
+  - dataset: chbmit
+  - launchers: slurm
+  - _self_
+
+
+seed: 42
+output_dir: <set your output directory here for eg. $WORK/eeg_project/layers_ablation>
+model_dir_base: <path where model checkpoints are stored>
+weights_dir_base: <path where foundation model pretrained weights are stored>
+
+training:
+  epochs: 1
+  batch_size: 256
+  auto_scale_batch_size: False
+  num_workers: 0
+  label_smoothing: 0.1
+  cuda: 0
+  parallel: True
+  wandb: True
+  test_interval: 5
+  finetune_lr: 4e-4
+  finetune_weight_decay: 5e-2
+  finetune_beta1: 0.9
+  finetune_beta2: 0.999
+  optimizer: "AdamW"
+  clip_value: 1.0
+  full_ft: True
+
+full_finetuning:
+  dropout: 0.1
+
+# unfreeze_layers is embedded in job_name so each sweep value gets its own output dir
+job_name: "${model.name}_${dataset.name}_${method.name}_seed${seed}_spt${dataset.method.spt_epochs}_unfreeze${method.spt_unfreeze_layers}"
+save_csv: true
+
+hydra:
+  run:
+    dir: ${output_dir}/${job_name}
+  sweep:
+    dir: ${output_dir}/multirun/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    subdir: ${job_name}

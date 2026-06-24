@@ -1,0 +1,11 @@
+name: "tuev"
+datasets_dir: "$WORK/datasets/TUEV/v2.0.1/edf/processed"
+pretrain_datasets_dir: "$WORK/datasets/TUEV/tuev_pretraining_30S.lmdb"
+num_classes: 6
+module_name: "datasets.tuev"
+
+method:
+  spt_epochs: 5
+
+training:
+  epochs: 10

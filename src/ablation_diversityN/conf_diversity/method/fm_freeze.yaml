@@ -1,0 +1,4 @@
+name: "fm_freeze"
+type: "linear_probe"
+unfreeze_last_layers: 0
+description: "Freeze entire backbone, train only classifier"
